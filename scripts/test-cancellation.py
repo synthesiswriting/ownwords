@@ -21,7 +21,11 @@ class Cancellation(unittest.TestCase):
         script.write_text('import os,signal,time\nfrom pathlib import Path\n'
             'def stop(sig,frame):\n Path(os.environ["OWNWORDS_STOPPED"]).write_text(str(sig))\n raise SystemExit(0)\n'
             'for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGHUP):signal.signal(sig,stop)\n'
-            'Path(os.environ["OWNWORDS_READY"]).write_text(str(os.getpid()))\ntime.sleep(30)\n')
+            'ready = Path(os.environ["OWNWORDS_READY"])\n'
+            'pending = ready.with_suffix(".pending")\n'
+            'pending.write_text(str(os.getpid()))\n'
+            'pending.replace(ready)\n'
+            'time.sleep(30)\n')
         return '#!/bin/sh\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(script))+'\n'
 
     def assert_cancel(self,command,env,root,sig):

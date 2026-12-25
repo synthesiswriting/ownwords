@@ -67,7 +67,8 @@ function printVersion() {
 
 function printHelp() {
   console.log(`
-ownwords - Own Your Words
+Synthesis OwnWords
+Own your words.
 
 WordPress to Markdown conversion toolkit for human authors.
 

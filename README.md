@@ -1,4 +1,6 @@
-# ownwords
+<img src="docs/ownwords.svg" width="72" height="72" alt="">
+
+# Synthesis OwnWords
 
 **Own your words.** Open source toolkit for authors who want to own their words. Bi-directional WordPress sync, local Markdown editing, batch AI-assisted editorial operations, and dual publishing to both WordPress and static sites. Your content, your files, your control.
 
@@ -14,7 +16,7 @@ This toolkit is for human authors who want to:
 
 ## Use Cases
 
-Without tooling like ownwords, batch content operations on WordPress sites require days, weeks, or months of manual labor — and the process is stressful and error-prone. This toolkit makes programmatic content management practical.
+Without tooling like OwnWords, batch content operations on WordPress sites require days, weeks, or months of manual labor — and the process is stressful and error-prone. This toolkit makes programmatic content management practical.
 
 ### Content Updates at Scale
 
@@ -62,7 +64,7 @@ The Agent API includes `dryRun` support for all batch operations, so you can pre
 
 ## Installation
 
-Ownwords runs on Node.js 18 or later. Install the CLI with npm or Bun:
+OwnWords runs on Node.js 18 or later. Install the CLI with npm or Bun:
 
 ```bash
 npm install -g ownwords
@@ -84,14 +86,14 @@ launcher under `~/.local/bin`:
 curl -fsSL https://github.com/synthesiswriting/ownwords/releases/latest/download/install.sh | sh
 ```
 
-The installer needs Python 3.9 or later and curl; Ownwords itself needs
+The installer needs Python 3.9 or later and curl; OwnWords itself needs
 Node.js 18 or later. To install a particular release, replace `latest/download`
 with `download/v<version>` in the URL. Use `--prefix /absolute/path` to choose
 another installation directory. Unknown launchers, changed release files,
 permission drift and unrecognized recovery records are preserved and cause
 failure. Earlier version directories remain.
 
-To use Ownwords as a library, install it locally with `npm install ownwords`.
+To use OwnWords as a library, install it locally with `npm install ownwords`.
 The published npm package, Bun package and direct release archive include the
 locked production dependencies. Bun may still query the npm registry while
 installing those exact dependency versions. Package manager installation runs
@@ -103,8 +105,8 @@ its SHA-256, then extract it. Run `node package/bin/ownwords.js --help` from the
 extracted directory. The archive contains portable JavaScript and its production
 dependencies; it is not a native executable. An AUR package is not published.
 
-Ownwords installs and runs on its own: no channel adds anything beyond Ownwords
-and its dependencies. For the wider synthesis work system, see the
+OwnWords installs and runs on its own: no channel adds anything beyond OwnWords
+and its dependencies. For the wider Synthesis Work System, see the
 [downloads page](https://synthesiswork.org/download/).
 
 See [distribution maintenance](docs/distribution.md) for exact release binding,
@@ -372,7 +374,7 @@ The verify command performs comprehensive QA:
 
 ## WordPress Publishing
 
-ownwords can publish directly to WordPress using the REST API with Application Passwords.
+OwnWords can publish directly to WordPress using the REST API with Application Passwords.
 
 ### Configure WordPress Connection
 
@@ -616,7 +618,7 @@ The `fetch --api` command outputs dates in ISO 8601 format with time (e.g., `202
 
 ## Dependencies
 
-Ownwords needs Node.js 18 or later and three npm packages, which every release
+OwnWords needs Node.js 18 or later and three npm packages, which every release
 archive bundles at their locked versions:
 - `gray-matter` for front matter
 - `turndown` and `turndown-plugin-gfm` for HTML to Markdown conversion
